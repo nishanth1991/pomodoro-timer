@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+ <meta name="theme-color" content="#ef4444">
+
+ <link rel="icon" type="image/x-icon" href="favicon.ico">
+<!-- Favicon -->
+<link rel="icon" href="favicon.ico">
+
+<!-- Apple -->
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<!-- Theme color -->
+<meta name="theme-color" content="#0f172a">
+
+  <meta charset="UTF-8">
+  <title>Pomodoro Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SETTINGS BUTTON (GLOBAL) -->
+  <button id="settingsBtn">
+  <img src="assets/setting-icon.png" alt="Settings">
+</button>
+
+  <!-- MAIN TIMER CONTAINER -->
+  <div class="container">
+
+    <svg class="progress-svg" viewBox="0 0 520 520">
+      <circle cx="260" cy="260" r="253.5" class="progress-bg" />
+      <circle cx="260" cy="260" r="253.5" id="progressRing" class="progress-ring" />
+    </svg>
+
+    <div class="inner-bg"></div>
+
+    <div class="content">
+      <h1>Pomodoro Timer</h1>
+      <h2 id="mode">Ready</h2>
+      <div id="timer">25:00</div>
+
+    <div class="button-group">
+        <button id="startPause" class="button">Start</button>
+        <button id="reset" class="button">Reset</button>
+    </div>
+    </div>
+
+  </div> <!-- ✅ container properly closed -->
+
+  <!-- ✅ SETTINGS PANEL OUTSIDE -->
+  <div id="settingsPanel" class="settings-panel">
+    <h2>Settings</h2>
+
+    <label>Work Duration (minutes)</label>
+    <input type="number" id="workDuration" value="25">
+
+    <label>Break Duration (minutes)</label>
+    <input type="number" id="breakDuration" value="5">
+
+    <button id="saveSettings">Save</button>
+
+
+
+    <label>Theme</label>
+    <div class="theme-toggle">
+  <span>Light</span>
+
+  <label class="switch">
+    <input type="checkbox" id="themeToggle">
+    <span class="slider"></span>
+  </label>
+
+
+  <span>Dark</span>
+</div>
+
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+

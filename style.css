@@ -1,0 +1,388 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  background: url("background.jpg") center/cover no-repeat;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #111;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+  margin-bottom: 40px;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#mode {
+  font-size: clamp(14px, 2.5vw, 18px);
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+#timer {
+  margin-bottom: 25px;
+  font-size: clamp(40px, 8vw, 70px);
+  font-weight: 700;
+  font-family: "Courier New", monospace;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+
+/* Normal state */
+.container {
+  position: relative;
+  width: min(90vw, 520px);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.4));
+}
+
+.inner-bg {
+  position: absolute;
+  inset: 10px;
+  background: rgb(59, 130, 106); /* default timer color */
+  border-radius: 50%;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  transition: background 0.3s ease;
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+.container:not(.work):not(.break):hover .inner-bg {
+  background-color: rgba(50, 111, 72, 0.826); /* hover color for the timer when not in work or break mode */
+}
+
+.container:not(.work):not(.break):hover {
+  box-shadow: 0 0 50px rgba(133, 131, 199, 0.7); /* hover shadow for the container when not in work or break mode */
+}
+
+/* Work mode */
+.container.work .inner-bg {
+  background-color: #44459a;
+}
+
+/* Break mode */
+.container.break .inner-bg {
+  background-color: #046703f0;
+}
+
+/* Progress ring */
+.progress-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.progress-bg,
+.progress-ring {
+  fill: none;
+  stroke-width: 20;
+}
+
+.progress-bg {
+  stroke: rgba(201, 158, 152, 0.315);
+}
+
+.progress-ring {
+  stroke: white;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+  filter: drop-shadow(0 0 6px rgba(0,0,0,0.4));
+}
+
+.container.work.break:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.container.work #startPause {
+  background: linear-gradient(145deg, #ff416c, #ff4b2b);
+}
+
+.mode-text {
+  margin-bottom: 5px;
+  font-size: clamp(14px, 3vw, 20px);
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-top: 35px;
+  flex-wrap: nowrap; /* ⬅️ prevents stacking */
+  
+}
+
+.button {
+  padding: .9em 2em;
+  font-size: clamp(14px, 2.5vw, 18px);
+  font-weight: 600;
+
+  min-width: 120px; /* button width*/
+  text-align: center;
+
+  border: none;
+  border-radius: 999px; /* ⬅️ fully rounded */
+
+  cursor: pointer;
+
+  background: linear-gradient(145deg, #ca4028ca, #c14d20); /* ⬅️ SAME color */
+  color: white;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.3);
+
+  transition: all 0.25s ease;
+}
+
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.button:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.3);
+}
+
+#startPause {
+  background: linear-gradient(145deg, #4facfe, #00f2fe); /*color of the start/pause button*/
+  color: white;
+}
+
+#reset {
+  background: linear-gradient(145deg, #ff7e5f, #feb47b); /*color of the reset button*/
+  color: white;
+}
+
+#startPause:hover {
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.7); /* for the start/pause button */
+}
+
+#reset:hover {
+  box-shadow: 0 0 15px rgba(255, 120, 80, 0.7); /* for the reset button */
+}
+
+/* Settings button */
+#settingsBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  padding: 8px;
+  border-radius: 50%;
+
+  box-shadow: none; /* 👈 remove shadow */
+
+  transition: transform 0.2s ease;
+}
+
+
+/* Icon size */
+#settingsBtn img {
+  width: 40px;
+  height: 40px;
+} 
+
+/* Hover effect */
+#settingsBtn:hover {
+  transform: scale(1.1);
+}
+
+/* Panel base */
+.settings-panel {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+
+  background: #1e1e2f;
+  color: white;
+  padding: 20px;
+
+  box-shadow: -5px 0 20px rgba(0,0,0,0.4);
+  transition: right 0.3s ease;
+}
+
+/* Active (visible) */
+.settings-panel.open {
+  left: 0;
+}
+
+/* Inputs */
+.settings-panel input {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0 20px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* Theme */
+.settings-panel label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+/* Save button */
+#saveSettings {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #4cafef;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Dark Mode Toggle */
+/* Default (Light) */
+body {
+  background: #e8e6dd;
+  color: #111;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode */
+body.dark {
+  background: #090f1e;
+  color: #e5e7eb;
+}
+
+/* Container Dark */
+body.dark .inner-bg {
+  background: #1e293b;
+}
+
+/* Buttons Dark */
+body.dark button {
+  background: #334155;
+  color: #fff;
+}
+
+/* Settings panel Dark */
+body.dark .settings-panel {
+  background: #1e293b;
+}
+
+#themeSelect {
+  margin-top: 80px; /* 👈 pushes it lower */
+
+  padding: 10px 14px;
+  font-size: 20px;
+
+  border-radius: 8px;
+  width: 100%;
+  background: rgba(211, 191, 191, 0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: inherit;
+}
+
+.theme-toggle {
+  margin-top: 1px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  font-size: 14px;
+}
+
+/* Switch container */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+/* Hide default checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Slider background */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+
+  background-color: #ccc;
+  border-radius: 34px;
+
+  transition: 0.3s;
+}
+
+/* Slider circle */
+.slider::before {
+  content: "";
+  position: absolute;
+
+  height: 20px;
+  width: 20px;
+
+  left: 3px;
+  bottom: 3px;
+
+  background-color: white;
+  border-radius: 50%;
+
+  transition: 0.3s;
+}
+
+/* Checked (Dark mode ON) */
+.switch input:checked + .slider {
+  background-color: #4f46e5;
+}
+
+/* Move circle */
+.switch input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+
+
+
+
